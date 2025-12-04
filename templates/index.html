@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancer Detection using KNN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 Cancer Detection System</h1>
+            <p class="subtitle">Using K-Nearest Neighbors (KNN) Machine Learning Algorithm</p>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <form action="/predict" method="POST" id="predictionForm">
+                    <div class="form-group">
+                        <label for="Age">Age</label>
+                        <input type="number" id="Age" name="Age" required min="1" max="120" placeholder="Enter age">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Gender">Gender</label>
+                        <select id="Gender" name="Gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="0">Female</option>
+                            <option value="1">Male</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Total_Bilirubin">Total Bilirubin (mg/dL)</label>
+                        <input type="number" id="Total_Bilirubin" name="Total_Bilirubin" required step="0.01" min="0" placeholder="0.1 - 3.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Direct_Bilirubin">Direct Bilirubin (mg/dL)</label>
+                        <input type="number" id="Direct_Bilirubin" name="Direct_Bilirubin" required step="0.01" min="0" placeholder="0.0 - 1.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Alkaline_Phosphotase">Alkaline Phosphotase (U/L)</label>
+                        <input type="number" id="Alkaline_Phosphotase" name="Alkaline_Phosphotase" required min="0" placeholder="63 - 400">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Alamine_Aminotransferase">Alamine Aminotransferase (U/L)</label>
+                        <input type="number" id="Alamine_Aminotransferase" name="Alamine_Aminotransferase" required min="0" placeholder="10 - 200">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Aspartate_Aminotransferase">Aspartate Aminotransferase (U/L)</label>
+                        <input type="number" id="Aspartate_Aminotransferase" name="Aspartate_Aminotransferase" required min="0" placeholder="10 - 200">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Total_Proteins">Total Proteins (g/dL)</label>
+                        <input type="number" id="Total_Proteins" name="Total_Proteins" required step="0.01" min="0" placeholder="6.0 - 8.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Albumin">Albumin (g/dL)</label>
+                        <input type="number" id="Albumin" name="Albumin" required step="0.01" min="0" placeholder="3.0 - 5.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Albumin_and_Globulin_Ratio">Albumin and Globulin Ratio</label>
+                        <input type="number" id="Albumin_and_Globulin_Ratio" name="Albumin_and_Globulin_Ratio" required step="0.01" min="0" placeholder="0.5 - 2.5">
+                    </div>
+
+                    <button type="submit" class="submit-btn">Predict</button>
+                </form>
+            </div>
+
+            <div class="info-section">
+                <h2>About This System</h2>
+                <p>This system uses K-Nearest Neighbors (KNN) machine learning algorithm to predict cancer based on liver function test results and patient demographics.</p>
+                <p><strong>Note:</strong> This is a demonstration system. For actual medical diagnosis, please consult with healthcare professionals.</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+

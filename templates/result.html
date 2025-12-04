@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - Cancer Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 Cancer Detection Result</h1>
+        </header>
+
+        <main>
+            <div class="result-container">
+                <div class="result-card {{ 'cancer-detected' if result.prediction == 1 else 'no-cancer' }}">
+                    <div class="result-icon">
+                        {% if result.prediction == 1 %}
+                            ⚠️
+                        {% else %}
+                            ✅
+                        {% endif %}
+                    </div>
+                    <h2 class="result-title">{{ result.prediction_text }}</h2>
+                    <div class="confidence">
+                        <p>Confidence: <strong>{{ result.confidence }}%</strong></p>
+                    </div>
+                </div>
+
+                <div class="probability-section">
+                    <h3>Prediction Probabilities</h3>
+                    <div class="probability-bars">
+                        <div class="probability-item">
+                            <div class="prob-label">
+                                <span>No Cancer</span>
+                                <span class="prob-value">{{ result.probabilities.no_cancer }}%</span>
+                            </div>
+                            <div class="prob-bar">
+                                <div class="prob-fill no-cancer-fill" style="width: {{ result.probabilities.no_cancer }}%"></div>
+                            </div>
+                        </div>
+                        <div class="probability-item">
+                            <div class="prob-label">
+                                <span>Cancer Detected</span>
+                                <span class="prob-value">{{ result.probabilities.cancer }}%</span>
+                            </div>
+                            <div class="prob-bar">
+                                <div class="prob-fill cancer-fill" style="width: {{ result.probabilities.cancer }}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/" class="btn btn-primary">Make Another Prediction</a>
+                </div>
+
+                <div class="disclaimer">
+                    <p><strong>Disclaimer:</strong> This prediction is for demonstration purposes only. For actual medical diagnosis and treatment, please consult with qualified healthcare professionals.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+
